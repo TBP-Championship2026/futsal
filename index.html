@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBP Championship 2026 — Turnamen Futsal HUT RI</title>
+<style>
+:root{
+  --merah: #C8102E;
+  --merah-tua: #7A0C1E;
+  --emas: #F4B400;
+  --emas-redup: #B8860B;
+  --krem: #FBF3E6;
+  --hitam: #1A1410;
+  --abu: #5A5048;
+  --hijau: #1E8E5A;
+  --biru: #1F5FBF;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  font-family: var(--font-body);
+  background: var(--krem);
+  color: var(--hitam);
+  min-height: 100vh;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  background: linear-gradient(135deg, var(--merah-tua) 0%, var(--merah) 60%, var(--merah-tua) 100%);
+  color: #fff;
+  padding: 14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top:0;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  border-bottom: 3px solid var(--emas);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-badge{
+  width:46px; height:46px;
+  background: var(--emas);
+  border-radius: 10px;
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--merah-tua);
+  transform: rotate(-6deg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  flex-shrink:0;
+}
+
+.brand-text h1{
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height:1.1;
+}
+
+.brand-text span{
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--emas);
+  text-transform: uppercase;
+  font-weight:600;
+}
+
+.nav-tabs{
+  display:flex;
+  gap:6px;
+  flex-wrap: wrap;
+}
+
+.nav-tab{
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  letter-spacing:0.5px;
+}
+
+.nav-tab:hover{
+  background: rgba(255,255,255,0.18);
+}
+
+.nav-tab.active{
+  background: var(--emas);
+  color: var(--merah-tua);
+  border-color: var(--emas);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.page{display:none;}
+.page.active{display:block; animation: fadeIn 0.25s ease;}
+
+@keyframes fadeIn{
+  from{opacity:0; transform: translateY(6px);}
+  to{opacity:1; transform: translateY(0);}
+}
+
+.page-header{
+  margin-bottom: 20px;
+}
+
+.page-header h2{
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--merah-tua);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.page-header .accent-line{
+  width: 40px;
+  height: 6px;
+  background: var(--emas);
+  border-radius: 3px;
+  display:inline-block;
+}
+
+.page-header p{
+  color: var(--abu);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ===== CARDS ===== */
+.card{
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.grid{
+  display:grid;
+  gap: 16px;
+}
+
+.grid-4{grid-template-columns: repeat(4, 1fr);}
+.grid-3{grid-template-columns: repeat(3, 1fr);}
+.grid-2{grid-template-columns: repeat(2, 1fr);}
+
+@media(max-width: 900px){
+  .grid-4{grid-template-columns: repeat(2, 1fr);}
+  .grid-3{grid-template-columns: repeat(2, 1fr);}
+  .grid-2{grid-template-columns: 1fr;}
+}
+@media(max-width: 560px){
+  .grid-4{grid-template-columns: 1fr;}
+  .grid-3{grid-template-columns: 1fr;}
+}
+
+/* ===== STAT CARD ===== */
+.stat-card{
+  background: linear-gradient(135deg, #fff 0%, var(--krem) 100%);
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid rgba(0,0,0,0.05);
+  position: relative;
+  overflow:hidden;
+}
+
+.stat-card .num{
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight:700;
+  color: var(--merah);
+}
+
+.stat-card .label{
+  font-size: 0.78rem;
+  color: var(--abu);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight:600;
+  margin-top:2px;
+}
+
+.stat-card::after{
+  content:'';
+  position:absolute;
+  right:-20px; top:-20px;
+  width:80px; height:80px;
+  background: var(--emas);
+  opacity:0.12;
+  border-radius:50%;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.5px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.btn-primary{
+  background: var(--merah);
+  color: #fff;
+}
+.btn-primary:hover{background: var(--merah-tua); transform: translateY(-1px);}
+
+.btn-gold{
+  background: var(--emas);
+  color: var(--merah-tua);
+}
+.btn-gold:hover{background: var(--emas-redup); color:#fff;}
+
+.btn-outline{
+  background: transparent;
+  border: 2px solid var(--merah);
+  color: var(--merah);
+}
+.btn-outline:hover{background: var(--merah); color:#fff;}
+
+.btn-sm{padding: 6px 12px; font-size: 0.75rem;}
+
+.btn:disabled{opacity:0.4; cursor:not-allowed;}
+
+/* ===== FORM ===== */
+input, select, textarea{
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #ddd;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+input:focus, select:focus, textarea:focus{
+  outline:none;
+  border-color: var(--merah);
+}
+
+label{
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--abu);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display:block;
+  margin-bottom: 4px;
+}
+
+.field{margin-bottom: 14px;}
+
+/* ===== TEAM INPUT LIST ===== */
+.team-input-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom: 8px;
+}
+
+.team-input-row .team-num{
+  width: 30px;
+  height: 30px;
+  background: var(--merah-tua);
+  color: var(--emas);
+  border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight:700;
+  flex-shrink:0;
+}
+
+/* ===== BRACKET ===== */
+.bracket-wrap{
+  overflow-x: auto;
+  padding: 10px 0 30px;
+}
+
+.bracket{
+  display:flex;
+  gap: 36px;
+  min-width: max-content;
+  padding: 10px;
+}
+
+.round{
+  display:flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 18px;
+  min-width: 200px;
+}
+
+.round-title{
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--merah-tua);
+  text-align:center;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--emas);
+  margin-bottom: 6px;
+}
+
+.match-box{
+  background: #fff;
+  border: 1.5px solid #e5ddd0;
+  border-radius: 10px;
+  overflow:hidden;
+  font-size: 0.82rem;
+  cursor:pointer;
+  transition: all 0.15s;
+  flex:1;
+}
+
+.match-box:hover{
+  border-color: var(--merah);
+  box-shadow: 0 3px 10px rgba(200,16,46,0.12);
+}
+
+.match-team{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 7px 10px;
+  border-bottom: 1px solid #f0e9dc;
+}
+
+.match-team:last-child{border-bottom:none;}
+
+.match-team.winner{
+  background: #fff8e5;
+  font-weight: 700;
+}
+
+.match-team .tname{
+  flex:1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.match-team .tscore{
+  font-family: var(--font-mono);
+  font-weight: 700;
+  margin-left: 8px;
+  color: var(--merah);
+  min-width:18px;
+  text-align:center;
+}
+
+.match-meta{
+  font-size: 0.68rem;
+  color: var(--abu);
+  padding: 4px 10px;
+  background: var(--krem);
+  text-align:center;
+}
+
+.match-box.tbd .match-team{color: #bbb;}
+.match-box.done{border-color: var(--hijau);}
+.match-box.live{border-color: var(--emas); box-shadow: 0 0 0 2px rgba(244,180,0,0.25);}
+
+/* ===== TABLE ===== */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th{
+  text-align:left;
+  padding: 10px 12px;
+  background: var(--merah-tua);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight:600;
+}
+
+th:first-child{border-radius: 8px 0 0 0;}
+th:last-child{border-radius: 0 8px 0 0;}
+
+td{
+  padding: 9px 12px;
+  border-bottom: 1px solid #f0e9dc;
+}
+
+tr:hover td{background: #fdf8ef;}
+
+.badge{
+  display:inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight:700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-pending{background:#f0ede8; color:var(--abu);}
+.badge-live{background:#fff3cd; color:#946200;}
+.badge-done{background:#d9f2e6; color:var(--hijau);}
+
+/* ===== OPERATOR MODE ===== */
+.operator-panel{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media(max-width:800px){.operator-panel{grid-template-columns:1fr;}}
+
+.score-display{
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--merah-tua);
+  text-align:center;
+  line-height:1;
+}
+
+.score-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.score-btn{
+  width: 46px; height:46px;
+  border-radius: 50%;
+  border: 2px solid var(--merah);
+  background: #fff;
+  color: var(--merah);
+  font-size: 1.4rem;
+  font-weight:700;
+  cursor:pointer;
+  transition: all 0.15s;
+}
+.score-btn:hover{background: var(--merah); color:#fff;}
+.score-btn:disabled{opacity:0.3; cursor:not-allowed;}
+
+.team-side{
+  text-align:center;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--krem);
+}
+
+.team-side h3{
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.scorer-log{
+  margin-top: 12px;
+  max-height: 160px;
+  overflow-y:auto;
+}
+
+.scorer-entry{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 6px 10px;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+
+.scorer-entry button{
+  background:none; border:none; color:#bbb; cursor:pointer; font-size:1rem;
+}
+.scorer-entry button:hover{color:var(--merah);}
+
+/* ===== SCOREBOARD TV ===== */
+.tv-mode{
+  position: fixed;
+  inset:0;
+  background: linear-gradient(135deg, var(--merah-tua) 0%, #2a0a12 100%);
+  color:#fff;
+  z-index: 1000;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  padding: 40px;
+}
+
+.tv-header{
+  position:absolute;
+  top: 30px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.tv-header .brand-badge{
+  width:60px; height:60px; font-size:24px;
+}
+
+.tv-header h1{
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.tv-header span{
+  color: var(--emas);
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+}
+
+.tv-score-row{
+  display:flex;
+  align-items:center;
+  gap: 60px;
+  margin-top: 60px;
+}
+
+.tv-team{
+  text-align:center;
+  flex:1;
+}
+
+.tv-team h2{
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.tv-score{
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 12rem);
+  font-weight: 700;
+  color: var(--emas);
+  line-height:1;
+  text-shadow: 0 4px 30px rgba(244,180,0,0.4);
+}
+
+.tv-vs{
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--emas);
+  opacity:0.5;
+}
+
+.tv-meta{
+  margin-top: 40px;
+  text-align:center;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.tv-scorers{
+  display:flex;
+  gap: 80px;
+  margin-top: 30px;
+  font-size: 0.95rem;
+  max-width: 900px;
+}
+
+.tv-scorers .col{flex:1; text-align:center;}
+.tv-scorers .col div{padding: 3px 0; opacity:0.85;}
+
+.tv-close{
+  position:absolute;
+  top:30px; right:30px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color:#fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* ===== UTILITIES ===== */
+.empty-state{
+  text-align:center;
+  padding: 40px 20px;
+  color: var(--abu);
+}
+.empty-state .icon{font-size:2.5rem; margin-bottom:8px;}
+
+.flex-between{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom: 16px;
+}
+
+.section-title{
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--merah-tua);
+  margin-bottom: 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.toast{
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--hitam);
+  color:#fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size:0.85rem;
+  font-weight:600;
+  z-index: 2000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  border-left: 4px solid var(--emas);
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.2s forwards;
+}
+
+@keyframes slideIn{from{transform:translateX(100px); opacity:0;} to{transform:translateX(0); opacity:1;}}
+@keyframes fadeOut{to{opacity:0; transform:translateX(20px);}}
+
+.match-actions{
+  padding: 8px 10px;
+  border-top: 1px dashed #eee;
+  display:flex;
+  gap:6px;
+  justify-content:center;
+}
+
+::-webkit-scrollbar{height:8px; width:8px;}
+::-webkit-scrollbar-thumb{background:var(--emas-redup); border-radius:4px;}
+::-webkit-scrollbar-track{background:#f0e9dc;}
+
+.modal-overlay{
+  position:fixed; inset:0;
+  background: rgba(26,20,16,0.5);
+  z-index:1500;
+  display:flex; align-items:center; justify-content:center;
+  padding: 20px;
+}
+.modal-box{
+  background:#fff;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 440px;
+  width:100%;
+  max-height: 85vh;
+  overflow-y:auto;
+}
+.modal-box h3{
+  font-family: var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color: var(--merah-tua);
+  margin-bottom: 14px;
+}
+
+/* ===== MOBILE BOTTOM NAV ===== */
+.bottom-nav{
+  display:none;
+}
+
+@media(max-width: 760px){
+  .topbar .nav-tabs{ display:none; }
+
+  .topbar{
+    padding: 12px 16px;
+    justify-content:center;
+  }
+  .brand-text h1{font-size:1.05rem;}
+  .brand-text span{font-size:0.6rem; letter-spacing:2px;}
+  .brand-badge{width:40px; height:40px; font-size:15px;}
+
+  body{ padding-bottom: 70px; }
+
+  .bottom-nav{
+    display:flex;
+    position: fixed;
+    bottom:0; left:0; right:0;
+    background: linear-gradient(135deg, var(--merah-tua) 0%, var(--merah) 100%);
+    border-top: 3px solid var(--emas);
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
+    overflow-x:auto;
+  }
+
+  .bottom-nav-item{
+    flex:1;
+    min-width: 64px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    padding: 8px 4px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.62rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    border:none;
+    background:none;
+  }
+
+  .bottom-nav-item .icon{font-size:1.2rem;}
+
+  .bottom-nav-item.active{
+    color: var(--emas);
+  }
+
+  .container{padding: 16px 12px 80px;}
+  .page-header h2{font-size:1.3rem;}
+  .score-display{font-size:3rem;}
+  .bracket{gap:20px;}
+  .round{min-width:170px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-badge">TBP</div>
+    <div class="brand-text">
+      <h1>TBP Championship 2026</h1>
+      <span>Turnamen Futsal HUT RI &middot; 32 Tim</span>
+    </div>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-page="dashboard">Dashboard</button>
+    <button class="nav-tab" data-page="teams">Tim &amp; Draw</button>
+    <button class="nav-tab" data-page="bracket">Bracket</button>
+    <button class="nav-tab" data-page="schedule">Jadwal</button>
+    <button class="nav-tab" data-page="operator">Operator</button>
+    <button class="nav-tab" data-page="stats">Statistik</button>
+    <button class="nav-tab" data-page="tv">Scoreboard TV</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard"></div>
+
+  <!-- TEAMS & DRAW -->
+  <div class="page" id="page-teams"></div>
+
+  <!-- BRACKET -->
+  <div class="page" id="page-bracket"></div>
+
+  <!-- SCHEDULE -->
+  <div class="page" id="page-schedule"></div>
+
+  <!-- OPERATOR -->
+  <div class="page" id="page-operator"></div>
+
+  <!-- STATS -->
+  <div class="page" id="page-stats"></div>
+
+  <!-- TV (placeholder, real TV mode is fullscreen overlay) -->
+  <div class="page" id="page-tv"></div>
+
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<div class="bottom-nav" id="bottomNav">
+  <button class="bottom-nav-item active" data-page="dashboard"><span class="icon">🏠</span>Home</button>
+  <button class="bottom-nav-item" data-page="teams"><span class="icon">👥</span>Tim</button>
+  <button class="bottom-nav-item" data-page="bracket"><span class="icon">🏆</span>Bracket</button>
+  <button class="bottom-nav-item" data-page="schedule"><span class="icon">📅</span>Jadwal</button>
+  <button class="bottom-nav-item" data-page="operator"><span class="icon">🎮</span>Operator</button>
+  <button class="bottom-nav-item" data-page="stats"><span class="icon">📊</span>Stats</button>
+  <button class="bottom-nav-item" data-page="tv"><span class="icon">📺</span>TV</button>
+</div>
+
+<script>
+/* =========================================================
+   TBP CHAMPIONSHIP 2026 - FUTSAL TOURNAMENT MANAGER
+   Single elimination 32 teams
+   ========================================================= */
+
+const STORAGE_KEY = 'tbp2026:state';
+
+// ---------- DEFAULT STATE ----------
+function defaultState(){
+  return {
+    teams: Array.from({length:32}, (_,i)=>({
+      id: 'T'+(i+1),
+      name: '',
+      players: [] // {id, name}
+    })),
+    drawDone: false,
+    // bracket: array of rounds. round 0 = round of 32 (16 matches), round 1 = round of 16 (8), ... round 4 = final (1)
+    bracket: [],
+    tournamentName: 'TBP Championship 2026',
+    tournamentDate: '',
+    createdAt: null
+  };
+}
+
+let state = defaultState();
+
+const ROUND_NAMES = ['Babak 32 Besar','16 Besar','Perempat Final','Semi Final','Final'];
+const ROUND_MATCH_COUNT = [16,8,4,2,1];
+
+// ---------- STORAGE ----------
+async function saveState(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state), true);
+  }catch(e){
+    console.error('Gagal menyimpan data', e);
+    showToast('⚠️ Gagal menyimpan data');
+  }
+}
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    if(res && res.value){
+      const loaded = JSON.parse(res.value);
+      state = Object.assign(defaultState(), loaded);
+    }
+  }catch(e){
+    state = defaultState();
+  }
+}
+
+// ---------- TOAST ----------
+function showToast(msg){
+  const root = document.getElementById('toastRoot');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(()=>el.remove(), 2600);
+}
+
+// ---------- MODAL ----------
+function showModal(html){
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">${html}</div>
+  </div>`;
+}
+function closeModal(){
+  document.getElementById('modalRoot').innerHTML = '';
+}
+
+// ---------- BRACKET LOGIC ----------
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function emptyMatch(round, idx){
+  return {
+    round,
+    idx,
+    teamA: null,
+    teamB: null,
+    scoreA: null,
+    scoreB: null,
+    scorersA: [],
+    scorersB: [],
+    status: 'pending',
+    winner: null
+  };
+}
+
+function generateBracket(){
+  const filledTeams = state.teams.filter(t=>t.name.trim()!=='');
+  if(filledTeams.length !== 32){
+    showToast('⚠️ Isi semua 32 nama tim dulu sebelum draw!');
+    return false;
+  }
+  const shuffled = shuffle(state.teams.map(t=>t.id));
+  const bracket = [];
+  const round0 = [];
+  for(let i=0;i<16;i++){
+    const m = emptyMatch(0,i);
+    m.teamA = shuffled[i*2];
+    m.teamB = shuffled[i*2+1];
+    round0.push(m);
+  }
+  bracket.push(round0);
+  for(let r=1;r<5;r++){
+    const round = [];
+    for(let i=0;i<ROUND_MATCH_COUNT[r];i++){
+      round.push(emptyMatch(r,i));
+    }
+    bracket.push(round);
+  }
+  state.bracket = bracket;
+  state.drawDone = true;
+  state.createdAt = new Date().toISOString();
+  saveState();
+  return true;
+}
+
+function resetDraw(){
+  state.bracket = [];
+  state.drawDone = false;
+  saveState();
+}
+
+function getTeam(id){
+  return state.teams.find(t=>t.id===id) || null;
+}
+
+function teamName(id){
+  if(!id) return 'TBD';
+  const t = getTeam(id);
+  return t && t.name ? t.name : 'TBD';
+}
+
+function advanceWinner(round, idx){
+  if(round >= 4) return;
+  const match = state.bracket[round][idx];
+  if(match.winner === null) return;
+  const nextRound = round+1;
+  const nextIdx = Math.floor(idx/2);
+  const nextMatch = state.bracket[nextRound][nextIdx];
+  const slot = (idx % 2 === 0) ? 'teamA' : 'teamB';
+  nextMatch[slot] = match.winner;
+}
+
+function clearDownstream(round, idx){
+  if(round >= 4) return;
+  const nextRound = round+1;
+  const nextIdx = Math.floor(idx/2);
+  const nextMatch = state.bracket[nextRound][nextIdx];
+  const slot = (idx % 2 === 0) ? 'teamA' : 'teamB';
+  if(nextMatch[slot] !== null){
+    nextMatch[slot] = null;
+    if(nextMatch.status !== 'pending'){
+      nextMatch.scoreA = null;
+      nextMatch.scoreB = null;
+      nextMatch.scorersA = [];
+      nextMatch.scorersB = [];
+      nextMatch.status = 'pending';
+      nextMatch.winner = null;
+      clearDownstream(nextRound, nextIdx);
+    }
+  }
+}
+
+function setMatchResult(round, idx, scoreA, scoreB){
+  const match = state.bracket[round][idx];
+  match.scoreA = scoreA;
+  match.scoreB = scoreB;
+  if(scoreA === scoreB){
+    match.status = 'live';
+    match.winner = null;
+    clearDownstream(round, idx);
+  } else {
+    match.status = 'done';
+    match.winner = scoreA > scoreB ? match.teamA : match.teamB;
+    advanceWinner(round, idx);
+  }
+  saveState();
+}
+
+// ---------- STATS COMPUTATION ----------
+function computeStats(){
+  const scorerMap = {};
+  const goalsFor = {};
+  const goalsAgainst = {};
+  const matchesPlayed = {};
+
+  state.teams.forEach(t=>{
+    goalsFor[t.id]=0; goalsAgainst[t.id]=0; matchesPlayed[t.id]=0;
+  });
+
+  state.bracket.forEach(round=>{
+    round.forEach(m=>{
+      if(m.status !== 'done') return;
+      if(m.teamA && m.teamB){
+        goalsFor[m.teamA] = (goalsFor[m.teamA]||0) + m.scoreA;
+        goalsFor[m.teamB] = (goalsFor[m.teamB]||0) + m.scoreB;
+        goalsAgainst[m.teamA] = (goalsAgainst[m.teamA]||0) + m.scoreB;
+        goalsAgainst[m.teamB] = (goalsAgainst[m.teamB]||0) + m.scoreA;
+        matchesPlayed[m.teamA] = (matchesPlayed[m.teamA]||0) + 1;
+        matchesPlayed[m.teamB] = (matchesPlayed[m.teamB]||0) + 1;
+      }
+      (m.scorersA||[]).forEach(s=>{
+        const key = m.teamA+'|'+s.player;
+        scorerMap[key] = (scorerMap[key]||0) + s.count;
+      });
+      (m.scorersB||[]).forEach(s=>{
+        const key = m.teamB+'|'+s.player;
+        scorerMap[key] = (scorerMap[key]||0) + s.count;
+      });
+    });
+  });
+
+  const topScorers = Object.entries(scorerMap).map(([key,count])=>{
+    const [teamId, player] = key.split('|');
+    return {teamId, team: teamName(teamId), player, count};
+  }).sort((a,b)=>b.count-a.count);
+
+  const teamGoals = state.teams
+    .filter(t=>t.name.trim()!=='')
+    .map(t=>({
+      teamId: t.id,
+      name: t.name,
+      goalsFor: goalsFor[t.id]||0,
+      goalsAgainst: goalsAgainst[t.id]||0,
+      played: matchesPlayed[t.id]||0
+    }));
+
+  const topAttack = teamGoals.slice().sort((a,b)=>b.goalsFor-a.goalsFor);
+  const topDefenseLeak = teamGoals.slice().filter(t=>t.played>0).sort((a,b)=>b.goalsAgainst-a.goalsAgainst);
+  const fairPlay = teamGoals.slice().filter(t=>t.played>0).sort((a,b)=>a.goalsAgainst-b.goalsAgainst);
+
+  return {topScorers, topAttack, topDefenseLeak, fairPlay, teamGoals};
+}
+
+// ---------- NAVIGATION ----------
+function setActivePage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav-item').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const topTab = document.querySelector(`.nav-tab[data-page="${page}"]`);
+  if(topTab) topTab.classList.add('active');
+  const bottomTab = document.querySelector(`.bottom-nav-item[data-page="${page}"]`);
+  if(bottomTab) bottomTab.classList.add('active');
+  window.scrollTo(0,0);
+  renderPage(page);
+}
+
+function renderPage(page){
+  switch(page){
+    case 'dashboard': renderDashboard(); break;
+    case 'teams': renderTeams(); break;
+    case 'bracket': renderBracket(); break;
+    case 'schedule': renderSchedule(); break;
+    case 'operator': renderOperator(); break;
+    case 'stats': renderStats(); break;
+    case 'tv': renderTvLauncher(); break;
+  }
+}
+
+function renderAll(){
+  renderPage('dashboard');
+}
+
+document.querySelectorAll('.nav-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=> setActivePage(tab.dataset.page));
+});
+document.querySelectorAll('.bottom-nav-item').forEach(tab=>{
+  tab.addEventListener('click', ()=> setActivePage(tab.dataset.page));
+});
+
+// ---------- INIT ----------
+(async function init(){
+  await loadState();
+  renderAll();
+})();
+
+/* =========================================================
+   PAGE: DASHBOARD
+   ========================================================= */
+function renderDashboard(){
+  const el = document.getElementById('page-dashboard');
+  const filledTeams = state.teams.filter(t=>t.name.trim()!=='').length;
+
+  let totalMatches = 0, doneMatches = 0, liveMatches = 0;
+  state.bracket.forEach(round=>round.forEach(m=>{
+    if(m.teamA && m.teamB){
+      totalMatches++;
+      if(m.status==='done') doneMatches++;
+      if(m.status==='live') liveMatches++;
+    }
+  }));
+
+  const stats = computeStats();
+  const topScorer = stats.topScorers[0];
+
+  // determine champion if final is done
+  let champion = null;
+  if(state.bracket.length===5){
+    const final = state.bracket[4][0];
+    if(final.status==='done'){
+      champion = teamName(final.winner);
+    }
+  }
+
+  // upcoming matches: first 5 pending matches with both teams known
+  const upcoming = [];
+  state.bracket.forEach((round, rIdx)=>{
+    round.forEach((m, mIdx)=>{
+      if(m.teamA && m.teamB && m.status==='pending'){
+        upcoming.push({round:rIdx, idx:mIdx, m});
+      }
+    });
+  });
+
+  el.innerHTML = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Dashboard Panitia</h2>
+      <p>Ringkasan turnamen ${state.tournamentName}${state.tournamentDate ? ' · '+state.tournamentDate : ''}</p>
+    </div>
+
+    ${champion ? `
+    <div class="card" style="background:linear-gradient(135deg, var(--emas), var(--emas-redup)); margin-bottom:20px; text-align:center; border:none;">
+      <div style="font-size:0.8rem; letter-spacing:3px; text-transform:uppercase; color:var(--merah-tua); font-weight:700;">🏆 Juara Turnamen</div>
+      <div style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; color:var(--merah-tua); margin-top:4px;">${escapeHtml(champion)}</div>
+    </div>` : ''}
+
+    <div class="grid grid-4" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <div class="num">${filledTeams}/32</div>
+        <div class="label">Tim Terdaftar</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">${doneMatches}/${totalMatches||31}</div>
+        <div class="label">Pertandingan Selesai</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">${liveMatches}</div>
+        <div class="label">Sedang Berlangsung</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">${topScorer ? topScorer.count : '-'}</div>
+        <div class="label">${topScorer ? 'Gol Top Scorer ('+escapeHtml(topScorer.player)+')' : 'Top Scorer'}</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="section-title">📋 Status Persiapan</div>
+        ${renderChecklist(filledTeams)}
+      </div>
+      <div class="card">
+        <div class="section-title">⏭️ Pertandingan Berikutnya</div>
+        ${upcoming.length === 0 ? `<div class="empty-state"><div class="icon">📭</div>Belum ada pertandingan yang siap dimainkan.</div>` : `
+          <table>
+            <thead><tr><th>Babak</th><th>Pertandingan</th><th></th></tr></thead>
+            <tbody>
+              ${upcoming.slice(0,6).map(u=>`
+                <tr>
+                  <td>${ROUND_NAMES[u.round]}</td>
+                  <td>${escapeHtml(teamName(u.m.teamA))} <span style="color:var(--abu)">vs</span> ${escapeHtml(teamName(u.m.teamB))}</td>
+                  <td><button class="btn btn-sm btn-outline" onclick="goToOperator(${u.round},${u.idx})">Mainkan</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `}
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="section-title">🚀 Aksi Cepat</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="setActivePage('teams')">Kelola Tim & Draw</button>
+        <button class="btn btn-primary" onclick="setActivePage('bracket')">Lihat Bracket</button>
+        <button class="btn btn-primary" onclick="setActivePage('operator')">Mode Operator</button>
+        <button class="btn btn-gold" onclick="openTvMode()">Buka Scoreboard TV</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderChecklist(filledTeams){
+  const items = [
+    {ok: filledTeams===32, label: '32 nama tim sudah diisi'},
+    {ok: state.drawDone, label: 'Draw babak 32 besar sudah dilakukan'},
+    {ok: state.bracket.length>0 && state.bracket[0].every(m=>m.status!=='pending'), label: 'Babak 32 besar selesai dimainkan'},
+    {ok: state.bracket.length===5 && state.bracket[4][0].status==='done', label: 'Final selesai — juara ditentukan'},
+  ];
+  return `<div style="display:flex; flex-direction:column; gap:10px;">
+    ${items.map(i=>`
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:22px; height:22px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;
+          background:${i.ok ? 'var(--hijau)' : '#eee'}; color:${i.ok ? '#fff' : '#aaa'};">${i.ok ? '✓' : ''}</div>
+        <div style="font-size:0.88rem; color:${i.ok ? 'var(--hitam)' : 'var(--abu)'};">${i.label}</div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function goToOperator(round, idx){
+  selectedMatch = {round, idx};
+  setActivePage('operator');
+}
+
+function escapeHtml(str){
+  if(str===null||str===undefined) return '';
+  return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* =========================================================
+   PAGE: TEAMS & DRAW
+   ========================================================= */
+function renderTeams(){
+  const el = document.getElementById('page-teams');
+  const filledCount = state.teams.filter(t=>t.name.trim()!=='').length;
+
+  el.innerHTML = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Tim &amp; Draw</h2>
+      <p>Isi nama 32 tim peserta, lalu lakukan draw otomatis untuk membentuk bracket babak 32 besar.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="flex-between">
+        <div class="section-title" style="margin-bottom:0;">⚙️ Info Turnamen</div>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Nama Turnamen</label>
+          <input type="text" id="inpTournamentName" value="${escapeHtml(state.tournamentName)}" onchange="updateTournamentInfo()">
+        </div>
+        <div class="field">
+          <label>Tanggal Pelaksanaan</label>
+          <input type="text" id="inpTournamentDate" placeholder="contoh: 17 Agustus 2026" value="${escapeHtml(state.tournamentDate)}" onchange="updateTournamentInfo()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="flex-between">
+        <div class="section-title" style="margin-bottom:0;">👥 Daftar Tim (${filledCount}/32)</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-outline" onclick="fillSampleTeams()">Isi Contoh</button>
+          <button class="btn btn-sm btn-outline" onclick="clearAllTeams()">Kosongkan Semua</button>
+        </div>
+      </div>
+      <div class="grid grid-2" id="teamInputGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🎲 Draw Otomatis</div>
+      <p style="font-size:0.85rem; color:var(--abu); margin-bottom:14px;">
+        Draw akan mengacak posisi 32 tim secara acak menjadi 16 pertandingan babak pertama. ${state.drawDone ? '<strong style="color:var(--hijau)">Draw sudah dilakukan.</strong> Mengulang draw akan menghapus semua hasil pertandingan yang sudah tercatat.' : ''}
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnDraw" onclick="doDraw()" ${filledCount!==32 ? 'disabled' : ''}>
+          ${state.drawDone ? '🔄 Ulang Draw (Acak Ulang)' : '🎲 Lakukan Draw Sekarang'}
+        </button>
+        ${filledCount!==32 ? `<span style="align-self:center; font-size:0.82rem; color:var(--abu);">Lengkapi 32 nama tim untuk mengaktifkan draw.</span>` : ''}
+      </div>
+    </div>
+  `;
+
+  const grid = document.getElementById('teamInputGrid');
+  grid.innerHTML = state.teams.map((t,i)=>`
+    <div class="team-input-row">
+      <div class="team-num">${i+1}</div>
+      <input type="text" placeholder="Nama Tim ${i+1}" value="${escapeHtml(t.name)}" data-idx="${i}" class="teamNameInput">
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.teamNameInput').forEach(inp=>{
+    inp.addEventListener('change', (e)=>{
+      const idx = parseInt(e.target.dataset.idx);
+      state.teams[idx].name = e.target.value.trim();
+      saveState();
+      renderTeams();
+    });
+  });
+}
+
+function updateTournamentInfo(){
+  state.tournamentName = document.getElementById('inpTournamentName').value.trim() || 'TBP Championship 2026';
+  state.tournamentDate = document.getElementById('inpTournamentDate').value.trim();
+  saveState();
+}
+
+const SAMPLE_TEAM_NAMES = [
+  'Garuda FC','Elang Muda','Macan Kemerdekaan','Banteng Squad','Cakra United','Merah Putih FC',
+  'Garda Bangsa','Pancasila FC','Singa Senja','Rajawali Sport','Bhinneka United','Pelangi Nusantara',
+  'Karang Taruna A','Karang Taruna B','RW 01 Squad','RW 02 Squad','Pemuda Jaya','Tunas Bangsa',
+  'Harapan Bangsa','Kemerdekaan FC','Cinta Tanah Air','Merdeka 78','Generasi Emas','Indonesia Jaya',
+  'Wira Perkasa','Satria Muda','Patriot FC','Ksatria Nusa','Cendrawasih FC','Komodo United',
+  'Anoa Squad','Mentari Pagi'
+];
+
+function fillSampleTeams(){
+  state.teams.forEach((t,i)=>{ if(!t.name.trim()) t.name = SAMPLE_TEAM_NAMES[i]; });
+  saveState();
+  renderTeams();
+  showToast('✅ Nama contoh tim diisi');
+}
+
+function clearAllTeams(){
+  if(state.drawDone){
+    if(!confirm('Mengosongkan tim akan menghapus draw & hasil pertandingan yang ada. Lanjutkan?')) return;
+    resetDraw();
+  }
+  state.teams.forEach(t=> t.name = '');
+  saveState();
+  renderTeams();
+}
+
+function doDraw(){
+  if(state.drawDone){
+    if(!confirm('Draw ulang akan menghapus SEMUA hasil pertandingan yang sudah tercatat. Yakin ingin melanjutkan?')) return;
+  }
+  const ok = generateBracket();
+  if(ok){
+    showToast('✅ Draw berhasil! Bracket babak 32 besar telah dibuat.');
+    renderTeams();
+  }
+}
+
+/* =========================================================
+   PAGE: BRACKET
+   ========================================================= */
+function renderBracket(){
+  const el = document.getElementById('page-bracket');
+
+  if(!state.drawDone){
+    el.innerHTML = `
+      <div class="page-header">
+        <h2><span class="accent-line"></span>Bracket Knockout</h2>
+        <p>Visualisasi bagan pertandingan dari 32 besar hingga final.</p>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="icon">🪄</div>
+          Bracket belum dibuat. Lengkapi nama 32 tim dan lakukan draw terlebih dahulu di halaman <strong>Tim &amp; Draw</strong>.
+          <div style="margin-top:14px;"><button class="btn btn-primary" onclick="setActivePage('teams')">Ke Halaman Tim &amp; Draw</button></div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  el.innerHTML = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Bracket Knockout</h2>
+      <p>Klik pertandingan untuk melihat detail atau input hasil cepat. Pemenang otomatis maju ke babak berikutnya.</p>
+    </div>
+    <div class="card">
+      <div class="bracket-wrap">
+        <div class="bracket">
+          ${state.bracket.map((round, rIdx)=>`
+            <div class="round">
+              <div class="round-title">${ROUND_NAMES[rIdx]}</div>
+              ${round.map((m, mIdx)=>renderMatchBox(rIdx, mIdx, m)).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMatchBox(rIdx, mIdx, m){
+  const hasTeams = m.teamA && m.teamB;
+  let cls = 'match-box';
+  if(!hasTeams) cls += ' tbd';
+  else if(m.status==='done') cls += ' done';
+  else if(m.status==='live') cls += ' live';
+
+  const scoreA = m.scoreA !== null ? m.scoreA : '-';
+  const scoreB = m.scoreB !== null ? m.scoreB : '-';
+  const pen = m.penaltyWinner;
+
+  return `
+    <div class="${cls}" onclick="${hasTeams ? `openMatchModal(${rIdx},${mIdx})` : ''}">
+      <div class="match-team ${m.status==='done' && m.winner===m.teamA ? 'winner' : ''}">
+        <span class="tname">${escapeHtml(teamName(m.teamA))}${m.status==='done' && m.winner===m.teamA ? ' 🏆' : ''}</span>
+        <span class="tscore">${m.status==='pending' ? '' : scoreA}${pen===m.teamA ? '*' : ''}</span>
+      </div>
+      <div class="match-team ${m.status==='done' && m.winner===m.teamB ? 'winner' : ''}">
+        <span class="tname">${escapeHtml(teamName(m.teamB))}${m.status==='done' && m.winner===m.teamB ? ' 🏆' : ''}</span>
+        <span class="tscore">${m.status==='pending' ? '' : scoreB}${pen===m.teamB ? '*' : ''}</span>
+      </div>
+      ${hasTeams ? `<div class="match-meta">${statusLabel(m.status)}${pen ? ' · *menang penalti' : ''}</div>` : ''}
+    </div>
+  `;
+}
+
+function statusLabel(status){
+  if(status==='pending') return 'Belum dimulai';
+  if(status==='live') return '🔴 Sedang berlangsung';
+  if(status==='done') return '✅ Selesai';
+  return '';
+}
+
+function openMatchModal(rIdx, mIdx){
+  const m = state.bracket[rIdx][mIdx];
+  showModal(`
+    <h3>${ROUND_NAMES[rIdx]} — Pertandingan ${mIdx+1}</h3>
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin:16px 0;">
+      <div style="text-align:center; flex:1;">
+        <div style="font-weight:700; margin-bottom:8px;">${escapeHtml(teamName(m.teamA))}</div>
+        <input type="number" min="0" id="modalScoreA" value="${m.scoreA !== null ? m.scoreA : 0}" style="text-align:center; font-size:1.3rem; font-weight:700;">
+      </div>
+      <div style="font-family:var(--font-display); color:var(--abu);">VS</div>
+      <div style="text-align:center; flex:1;">
+        <div style="font-weight:700; margin-bottom:8px;">${escapeHtml(teamName(m.teamB))}</div>
+        <input type="number" min="0" id="modalScoreB" value="${m.scoreB !== null ? m.scoreB : 0}" style="text-align:center; font-size:1.3rem; font-weight:700;">
+      </div>
+    </div>
+    <p style="font-size:0.78rem; color:var(--abu); margin-bottom:14px;">
+      Untuk mencatat pencetak gol secara detail, gunakan <strong>Mode Operator</strong>. Modal ini hanya untuk input skor cepat.
+    </p>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="quickSetResult(${rIdx},${mIdx})">Simpan Skor</button>
+      <button class="btn btn-gold" onclick="closeModal(); goToOperator(${rIdx},${mIdx})">Buka di Operator</button>
+    </div>
+  `);
+}
+
+function quickSetResult(rIdx, mIdx){
+  const a = parseInt(document.getElementById('modalScoreA').value) || 0;
+  const b = parseInt(document.getElementById('modalScoreB').value) || 0;
+  if(a === b){
+    showToast('⚠️ Skor seri tidak diperbolehkan di knockout. Tentukan pemenang (misal lewat adu penalti).');
+    return;
+  }
+  setMatchResult(rIdx, mIdx, a, b);
+  closeModal();
+  renderBracket();
+  showToast('✅ Skor disimpan & bracket diperbarui');
+}
+
+/* =========================================================
+   PAGE: SCHEDULE
+   ========================================================= */
+function renderSchedule(){
+  const el = document.getElementById('page-schedule');
+
+  if(!state.drawDone){
+    el.innerHTML = `
+      <div class="page-header">
+        <h2><span class="accent-line"></span>Jadwal Pertandingan</h2>
+        <p>Daftar lengkap pertandingan 32 tim, otomatis tersusun dari hasil draw.</p>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="icon">📅</div>
+          Jadwal akan muncul otomatis setelah draw dilakukan.
+          <div style="margin-top:14px;"><button class="btn btn-primary" onclick="setActivePage('teams')">Ke Halaman Tim &amp; Draw</button></div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  let html = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Jadwal Pertandingan</h2>
+      <p>Babak 32 besar terjadwal otomatis dari hasil draw. Babak selanjutnya muncul setelah pemenang ronde sebelumnya ditentukan.</p>
+    </div>
+  `;
+
+  state.bracket.forEach((round, rIdx)=>{
+    const hasAnyTeams = round.some(m=>m.teamA && m.teamB);
+    html += `
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">${roundIcon(rIdx)} ${ROUND_NAMES[rIdx]}</div>
+        ${!hasAnyTeams ? `<div class="empty-state" style="padding:20px;"><div class="icon">⏳</div>Menunggu hasil babak sebelumnya.</div>` : `
+          <table>
+            <thead><tr><th>No.</th><th>Tim A</th><th></th><th>Tim B</th><th>Skor</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              ${round.map((m,mIdx)=>{
+                if(!m.teamA && !m.teamB) return '';
+                return `
+                  <tr>
+                    <td>${mIdx+1}</td>
+                    <td><strong>${escapeHtml(teamName(m.teamA))}</strong></td>
+                    <td style="color:var(--abu); text-align:center;">vs</td>
+                    <td><strong>${escapeHtml(teamName(m.teamB))}</strong></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">
+                      ${m.status==='pending' ? '—' : `${m.scoreA} - ${m.scoreB}${m.penaltyWinner ? ` <span style="font-size:0.7rem; color:var(--abu); font-family:var(--font-body);">(pen. ${escapeHtml(teamName(m.penaltyWinner))})</span>` : ''}`}
+                    </td>
+                    <td><span class="badge badge-${m.status}">${statusBadgeText(m.status)}</span></td>
+                    <td>
+                      ${m.teamA && m.teamB ? `<button class="btn btn-sm btn-outline" onclick="goToOperator(${rIdx},${mIdx})">${m.status==='pending' ? 'Mainkan' : 'Edit'}</button>` : ''}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `}
+      </div>
+    `;
+  });
+
+  el.innerHTML = html;
+}
+
+function roundIcon(rIdx){
+  const icons = ['🥅','🔥','⭐','🏅','🏆'];
+  return icons[rIdx] || '⚽';
+}
+
+function statusBadgeText(status){
+  if(status==='pending') return 'Belum Main';
+  if(status==='live') return 'Berlangsung';
+  if(status==='done') return 'Selesai';
+  return status;
+}
+
+/* =========================================================
+   PAGE: OPERATOR MODE
+   ========================================================= */
+let selectedMatch = null; // {round, idx}
+
+function renderOperator(){
+  const el = document.getElementById('page-operator');
+
+  if(!state.drawDone){
+    el.innerHTML = `
+      <div class="page-header">
+        <h2><span class="accent-line"></span>Mode Operator</h2>
+        <p>Input skor &amp; pencetak gol secara real-time selama pertandingan.</p>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="icon">🎮</div>
+          Lakukan draw terlebih dahulu untuk memulai pertandingan.
+          <div style="margin-top:14px;"><button class="btn btn-primary" onclick="setActivePage('teams')">Ke Halaman Tim &amp; Draw</button></div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // build list of playable matches (both teams known)
+  const playable = [];
+  state.bracket.forEach((round, rIdx)=>{
+    round.forEach((m, mIdx)=>{
+      if(m.teamA && m.teamB){
+        playable.push({rIdx, mIdx, m});
+      }
+    });
+  });
+
+  // default selection: first pending/live match
+  if(!selectedMatch || !state.bracket[selectedMatch.round] || !state.bracket[selectedMatch.round][selectedMatch.idx] || !state.bracket[selectedMatch.round][selectedMatch.idx].teamA){
+    const firstActive = playable.find(p=>p.m.status!=='done') || playable[0];
+    if(firstActive) selectedMatch = {round: firstActive.rIdx, idx: firstActive.mIdx};
+  }
+
+  let html = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Mode Operator</h2>
+      <p>Pilih pertandingan, lalu klik tombol +1 untuk mencatat gol secara real-time.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="field" style="margin-bottom:0;">
+        <label>Pilih Pertandingan</label>
+        <select id="matchSelector" onchange="changeSelectedMatch(this.value)">
+          ${playable.map(p=>`
+            <option value="${p.rIdx}-${p.mIdx}" ${selectedMatch && selectedMatch.round===p.rIdx && selectedMatch.idx===p.mIdx ? 'selected' : ''}>
+              ${ROUND_NAMES[p.rIdx]} — ${teamName(p.m.teamA)} vs ${teamName(p.m.teamB)} ${p.m.status==='done' ? '(Selesai)' : p.m.status==='live' ? '(Seri/Live)' : ''}
+            </option>
+          `).join('')}
+        </select>
+      </div>
+    </div>
+  `;
+
+  if(!selectedMatch){
+    el.innerHTML = html + `<div class="card"><div class="empty-state"><div class="icon">📭</div>Belum ada pertandingan yang siap dimainkan.</div></div>`;
+    return;
+  }
+
+  const m = state.bracket[selectedMatch.round][selectedMatch.idx];
+  const teamA = getTeam(m.teamA);
+  const teamB = getTeam(m.teamB);
+  const scoreA = m.scoreA !== null ? m.scoreA : 0;
+  const scoreB = m.scoreB !== null ? m.scoreB : 0;
+  const isDone = m.status === 'done';
+
+  html += `
+    <div class="card">
+      <div class="flex-between">
+        <div class="section-title" style="margin-bottom:0;">⚽ ${ROUND_NAMES[selectedMatch.round]}${isDone ? ' — Selesai' : ''}</div>
+        <span class="badge badge-${m.status}">${statusBadgeText(m.status)}</span>
+      </div>
+
+      <div class="operator-panel" style="margin-top:16px;">
+        <!-- TEAM A -->
+        <div class="team-side">
+          <h3>${escapeHtml(teamA.name)}</h3>
+          <div class="score-display">${scoreA}</div>
+          <div class="score-controls">
+            <button class="score-btn" onclick="adjustScore('A',-1)" ${scoreA<=0 ? 'disabled':''}>−</button>
+            <button class="score-btn" onclick="adjustScore('A',1)">+</button>
+          </div>
+          <div style="margin-top:14px;">
+            <label style="text-align:left;">Tambah Pencetak Gol</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="scorerInputA" placeholder="Nama pemain" list="playersListA">
+              <datalist id="playersListA">${(teamA.players||[]).map(p=>`<option value="${escapeHtml(p.name)}">`).join('')}</datalist>
+              <button class="btn btn-sm btn-primary" onclick="addScorer('A')">Gol +1</button>
+            </div>
+          </div>
+          <div class="scorer-log">
+            ${renderScorerLog(m.scorersA, 'A')}
+          </div>
+        </div>
+
+        <!-- TEAM B -->
+        <div class="team-side">
+          <h3>${escapeHtml(teamB.name)}</h3>
+          <div class="score-display">${scoreB}</div>
+          <div class="score-controls">
+            <button class="score-btn" onclick="adjustScore('B',-1)" ${scoreB<=0 ? 'disabled':''}>−</button>
+            <button class="score-btn" onclick="adjustScore('B',1)">+</button>
+          </div>
+          <div style="margin-top:14px;">
+            <label style="text-align:left;">Tambah Pencetak Gol</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="scorerInputB" placeholder="Nama pemain" list="playersListB">
+              <datalist id="playersListB">${(teamB.players||[]).map(p=>`<option value="${escapeHtml(p.name)}">`).join('')}</datalist>
+              <button class="btn btn-sm btn-primary" onclick="addScorer('B')">Gol +1</button>
+            </div>
+          </div>
+          <div class="scorer-log">
+            ${renderScorerLog(m.scorersB, 'B')}
+          </div>
+        </div>
+      </div>
+
+      ${scoreA === scoreB ? `
+        <div class="card" style="background:var(--krem); margin-top:18px; text-align:center;">
+          <div class="section-title" style="justify-content:center;">⚖️ Skor Seri — Adu Penalti</div>
+          <p style="font-size:0.82rem; color:var(--abu); margin-bottom:12px;">Karena ini babak knockout, skor seri harus diselesaikan lewat adu penalti untuk menentukan pemenang.</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="setPenaltyWinner('A')">${escapeHtml(teamA.name)} Menang Penalti</button>
+            <button class="btn btn-outline" onclick="setPenaltyWinner('B')">${escapeHtml(teamB.name)} Menang Penalti</button>
+          </div>
+        </div>
+      ` : `
+        <div style="text-align:center; margin-top:18px;">
+          <button class="btn btn-gold" onclick="finishMatch()" ${isDone ? 'disabled' : ''}>
+            ${isDone ? '✅ Pertandingan Selesai' : '🏁 Selesaikan Pertandingan'}
+          </button>
+          ${isDone ? `<button class="btn btn-outline" style="margin-left:8px;" onclick="reopenMatch()">Buka Kembali / Edit</button>` : ''}
+        </div>
+      `}
+    </div>
+  `;
+
+  el.innerHTML = html;
+}
+
+function renderScorerLog(scorers, side){
+  if(!scorers || scorers.length===0) return `<div style="font-size:0.78rem; color:var(--abu); text-align:center; padding:10px;">Belum ada pencetak gol</div>`;
+  return scorers.map((s,i)=>`
+    <div class="scorer-entry">
+      <span>⚽ ${escapeHtml(s.player)} ${s.count>1 ? `<strong>x${s.count}</strong>` : ''}</span>
+      <button onclick="removeScorer('${side}',${i})" title="Hapus">✕</button>
+    </div>
+  `).join('');
+}
+
+function changeSelectedMatch(val){
+  const [r,i] = val.split('-').map(Number);
+  selectedMatch = {round:r, idx:i};
+  renderOperator();
+}
+
+function getCurrentMatch(){
+  return state.bracket[selectedMatch.round][selectedMatch.idx];
+}
+
+function adjustScore(side, delta){
+  const m = getCurrentMatch();
+  const key = side==='A' ? 'scoreA' : 'scoreB';
+  let val = (m[key] || 0) + delta;
+  if(val < 0) val = 0;
+  m[key] = val;
+  if(m.status === 'pending') m.status = 'live';
+  saveState();
+  renderOperator();
+}
+
+function addScorer(side){
+  const inputId = side==='A' ? 'scorerInputA' : 'scorerInputB';
+  const input = document.getElementById(inputId);
+  const name = input.value.trim();
+  if(!name){
+    showToast('⚠️ Masukkan nama pemain terlebih dahulu');
+    return;
+  }
+  const m = getCurrentMatch();
+  const scorersKey = side==='A' ? 'scorersA' : 'scorersB';
+  const scoreKey = side==='A' ? 'scoreA' : 'scoreB';
+
+  // add to scorer list
+  const existing = m[scorersKey].find(s=>s.player.toLowerCase()===name.toLowerCase());
+  if(existing) existing.count++;
+  else m[scorersKey].push({player: name, count: 1});
+
+  // auto increment score
+  m[scoreKey] = (m[scoreKey]||0) + 1;
+  if(m.status === 'pending') m.status = 'live';
+
+  // save player to team roster for future datalist suggestions
+  const teamId = side==='A' ? m.teamA : m.teamB;
+  const team = getTeam(teamId);
+  if(team && !team.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+    team.players.push({id:'P'+Date.now(), name});
+  }
+
+  input.value = '';
+  saveState();
+  renderOperator();
+  showToast(`⚽ Gol untuk ${escapeHtml(name)}!`);
+}
+
+function removeScorer(side, i){
+  const m = getCurrentMatch();
+  const scorersKey = side==='A' ? 'scorersA' : 'scorersB';
+  const scoreKey = side==='A' ? 'scoreA' : 'scoreB';
+  const entry = m[scorersKey][i];
+  if(entry.count > 1) entry.count--;
+  else m[scorersKey].splice(i,1);
+  m[scoreKey] = Math.max(0, (m[scoreKey]||0) - 1);
+  saveState();
+  renderOperator();
+}
+
+function finishMatch(){
+  const m = getCurrentMatch();
+  if(m.scoreA === m.scoreB){
+    showToast('⚠️ Skor masih seri. Tentukan pemenang lewat adu penalti.');
+    return;
+  }
+  setMatchResult(selectedMatch.round, selectedMatch.idx, m.scoreA, m.scoreB);
+  showToast('✅ Pertandingan selesai! Pemenang otomatis maju ke babak berikutnya.');
+  renderOperator();
+}
+
+function setPenaltyWinner(side){
+  const m = getCurrentMatch();
+  const teamWinner = side==='A' ? m.teamA : m.teamB;
+  const teamLoser = side==='A' ? m.teamB : m.teamA;
+  // Record result with a note: keep goal score equal but mark winner via penalty
+  // We bump winner's score by 0.5 internally? No - use explicit penalty flag instead.
+  m.penaltyWinner = teamWinner;
+  m.status = 'done';
+  m.winner = teamWinner;
+  advanceWinner(selectedMatch.round, selectedMatch.idx);
+  saveState();
+  showToast(`✅ ${escapeHtml(teamName(teamWinner))} menang lewat adu penalti dan maju ke babak berikutnya.`);
+  renderOperator();
+}
+
+function reopenMatch(){
+  const m = getCurrentMatch();
+  if(!confirm('Membuka kembali pertandingan ini akan menghapus hasil di babak berikutnya yang bergantung padanya. Lanjutkan?')) return;
+  m.status = m.scoreA === m.scoreB ? 'live' : 'live';
+  m.winner = null;
+  delete m.penaltyWinner;
+  clearDownstream(selectedMatch.round, selectedMatch.idx);
+  saveState();
+  renderOperator();
+}
+
+/* =========================================================
+   PAGE: STATISTICS
+   ========================================================= */
+function renderStats(){
+  const el = document.getElementById('page-stats');
+
+  if(!state.drawDone){
+    el.innerHTML = `
+      <div class="page-header">
+        <h2><span class="accent-line"></span>Statistik</h2>
+        <p>Top scorer, gol terbanyak, kebobolan, dan fair play.</p>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="icon">📊</div>
+          Statistik akan muncul setelah ada pertandingan yang selesai.
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const stats = computeStats();
+
+  el.innerHTML = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Statistik Turnamen</h2>
+      <p>Diperbarui otomatis setiap pertandingan selesai.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="section-title">⚽ Top Scorer</div>
+        ${renderStatTable(stats.topScorers.slice(0,10), [
+          {key:'player', label:'Pemain'},
+          {key:'team', label:'Tim'},
+          {key:'count', label:'Gol', align:'right'}
+        ], 'Belum ada gol tercatat')}
+      </div>
+
+      <div class="card">
+        <div class="section-title">🔥 Gol Terbanyak (Tim)</div>
+        ${renderStatTable(stats.topAttack.slice(0,10).map(t=>({name:t.name, played:t.played, goalsFor:t.goalsFor})), [
+          {key:'name', label:'Tim'},
+          {key:'played', label:'Main', align:'right'},
+          {key:'goalsFor', label:'Gol', align:'right'}
+        ], 'Belum ada data')}
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="section-title">🥅 Paling Banyak Kebobolan</div>
+        ${renderStatTable(stats.topDefenseLeak.slice(0,10).map(t=>({name:t.name, played:t.played, goalsAgainst:t.goalsAgainst})), [
+          {key:'name', label:'Tim'},
+          {key:'played', label:'Main', align:'right'},
+          {key:'goalsAgainst', label:'Kebobolan', align:'right'}
+        ], 'Belum ada data')}
+      </div>
+
+      <div class="card">
+        <div class="section-title">🏅 Fair Play (Kebobolan Tersedikit)</div>
+        ${renderStatTable(stats.fairPlay.slice(0,10).map(t=>({name:t.name, played:t.played, goalsAgainst:t.goalsAgainst})), [
+          {key:'name', label:'Tim'},
+          {key:'played', label:'Main', align:'right'},
+          {key:'goalsAgainst', label:'Kebobolan', align:'right'}
+        ], 'Belum ada data')}
+      </div>
+    </div>
+  `;
+}
+
+function renderStatTable(rows, cols, emptyMsg){
+  if(!rows || rows.length===0) return `<div class="empty-state" style="padding:24px;"><div class="icon">📭</div>${emptyMsg}</div>`;
+  return `
+    <table>
+      <thead><tr>${cols.map(c=>`<th style="${c.align==='right'?'text-align:right':''}">${c.label}</th>`).join('')}</tr></thead>
+      <tbody>
+        ${rows.map((r,i)=>`
+          <tr>
+            ${cols.map((c,ci)=>`<td style="${c.align==='right'?'text-align:right; font-family:var(--font-mono); font-weight:700;':''}">
+              ${ci===0 ? (i<3 ? medalIcon(i)+' ' : '') : ''}${escapeHtml(r[c.key])}
+            </td>`).join('')}
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function medalIcon(i){
+  return ['🥇','🥈','🥉'][i] || '';
+}
+
+/* =========================================================
+   PAGE: TV LAUNCHER + FULLSCREEN SCOREBOARD
+   ========================================================= */
+function renderTvLauncher(){
+  const el = document.getElementById('page-tv');
+
+  if(!state.drawDone){
+    el.innerHTML = `
+      <div class="page-header">
+        <h2><span class="accent-line"></span>Scoreboard TV</h2>
+        <p>Tampilan skor fullscreen untuk ditayangkan di TV/proyektor.</p>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="icon">📺</div>
+          Lakukan draw terlebih dahulu agar ada pertandingan yang bisa ditampilkan.
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const playable = [];
+  state.bracket.forEach((round, rIdx)=>{
+    round.forEach((m, mIdx)=>{
+      if(m.teamA && m.teamB) playable.push({rIdx, mIdx, m});
+    });
+  });
+
+  if(!tvSelectedMatch){
+    const firstActive = playable.find(p=>p.m.status==='live') || playable.find(p=>p.m.status!=='done') || playable[0];
+    if(firstActive) tvSelectedMatch = {round: firstActive.rIdx, idx: firstActive.mIdx};
+  }
+
+  el.innerHTML = `
+    <div class="page-header">
+      <h2><span class="accent-line"></span>Scoreboard TV</h2>
+      <p>Pilih pertandingan yang ingin ditampilkan, lalu klik "Tampilkan Fullscreen" untuk casting ke TV/proyektor.</p>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>Pilih Pertandingan</label>
+        <select id="tvMatchSelector" onchange="changeTvMatch(this.value)">
+          ${playable.map(p=>`
+            <option value="${p.rIdx}-${p.mIdx}" ${tvSelectedMatch && tvSelectedMatch.round===p.rIdx && tvSelectedMatch.idx===p.mIdx ? 'selected' : ''}>
+              ${ROUND_NAMES[p.rIdx]} — ${teamName(p.m.teamA)} vs ${teamName(p.m.teamB)}
+            </option>
+          `).join('')}
+        </select>
+      </div>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="btn btn-gold" onclick="openTvMode()">📺 Tampilkan Fullscreen</button>
+      </div>
+      <p style="font-size:0.78rem; color:var(--abu); text-align:center; margin-top:10px;">
+        Tip: setelah fullscreen tampil, gunakan tombol fullscreen browser (F11 di laptop) untuk hasil terbaik di TV.
+      </p>
+    </div>
+  `;
+}
+
+let tvSelectedMatch = null;
+
+function changeTvMatch(val){
+  const [r,i] = val.split('-').map(Number);
+  tvSelectedMatch = {round:r, idx:i};
+}
+
+function openTvMode(){
+  if(!state.drawDone){
+    showToast('⚠️ Lakukan draw terlebih dahulu');
+    return;
+  }
+  if(!tvSelectedMatch){
+    const playable = [];
+    state.bracket.forEach((round, rIdx)=>{
+      round.forEach((m, mIdx)=>{
+        if(m.teamA && m.teamB) playable.push({rIdx, mIdx, m});
+      });
+    });
+    const firstActive = playable.find(p=>p.m.status==='live') || playable.find(p=>p.m.status!=='done') || playable[0];
+    if(!firstActive){
+      showToast('⚠️ Tidak ada pertandingan yang bisa ditampilkan');
+      return;
+    }
+    tvSelectedMatch = {round: firstActive.rIdx, idx: firstActive.mIdx};
+  }
+
+  renderTvOverlay();
+}
+
+function renderTvOverlay(){
+  const m = state.bracket[tvSelectedMatch.round][tvSelectedMatch.idx];
+  const teamA = getTeam(m.teamA);
+  const teamB = getTeam(m.teamB);
+  const scoreA = m.scoreA !== null ? m.scoreA : 0;
+  const scoreB = m.scoreB !== null ? m.scoreB : 0;
+
+  const topScorersA = (m.scorersA||[]).slice().sort((a,b)=>b.count-a.count);
+  const topScorersB = (m.scorersB||[]).slice().sort((a,b)=>b.count-a.count);
+
+  let overlay = document.getElementById('tvOverlay');
+  if(!overlay){
+    overlay = document.createElement('div');
+    overlay.id = 'tvOverlay';
+    overlay.className = 'tv-mode';
+    document.body.appendChild(overlay);
+  }
+
+  overlay.innerHTML = `
+    <button class="tv-close" onclick="closeTvMode()">✕ Tutup</button>
+    <div class="tv-header">
+      <div class="brand-badge">TBP</div>
+      <div>
+        <h1>${escapeHtml(state.tournamentName)}</h1>
+        <span>${ROUND_NAMES[tvSelectedMatch.round]}</span>
+      </div>
+    </div>
+
+    <div class="tv-score-row">
+      <div class="tv-team">
+        <h2>${escapeHtml(teamA.name)}</h2>
+        <div class="tv-score">${scoreA}</div>
+      </div>
+      <div class="tv-vs">VS</div>
+      <div class="tv-team">
+        <h2>${escapeHtml(teamB.name)}</h2>
+        <div class="tv-score">${scoreB}</div>
+      </div>
+    </div>
+
+    <div class="tv-meta">${statusLabel(m.status)}${m.penaltyWinner ? ' · Menang Adu Penalti: '+escapeHtml(teamName(m.penaltyWinner)) : ''}</div>
+
+    ${(topScorersA.length || topScorersB.length) ? `
+      <div class="tv-scorers">
+        <div class="col">${topScorersA.map(s=>`<div>⚽ ${escapeHtml(s.player)} ${s.count>1?`(${s.count})`:''}</div>`).join('')}</div>
+        <div class="col">${topScorersB.map(s=>`<div>⚽ ${escapeHtml(s.player)} ${s.count>1?`(${s.count})`:''}</div>`).join('')}</div>
+      </div>
+    ` : ''}
+  `;
+
+  // auto-refresh while overlay is open
+  if(tvRefreshInterval) clearInterval(tvRefreshInterval);
+  tvRefreshInterval = setInterval(()=>{
+    if(document.getElementById('tvOverlay')) renderTvOverlay();
+  }, 2000);
+}
+
+let tvRefreshInterval = null;
+
+function closeTvMode(){
+  const overlay = document.getElementById('tvOverlay');
+  if(overlay) overlay.remove();
+  if(tvRefreshInterval){ clearInterval(tvRefreshInterval); tvRefreshInterval = null; }
+}
+</script>
+</body>
+</html>
